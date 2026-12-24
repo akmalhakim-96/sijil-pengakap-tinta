@@ -438,8 +438,7 @@ function cap_(senarai) {
 /** Sir (kod admin + God Master). Pelulus bermula dari kosong; sijil yang sudah diluluskan tidak berubah. */
 function pelulusKod_(b) {
   semakGod_(b.godMaster);
-  const p = perananSah_(b.peranan), abjad = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', garam = Utilities.getUuid();
-  const kod = sha256_(token32_() + token32_()).slice(0, 10).map(x => abjad[x % 32]).join('');
+  const p = perananSah_(b.peranan), garam = Utilities.getUuid(), kod = rawak_(10);
   setProp_('NAMA_' + p, '');
   tulisPelulus_(p, { v: (bacaPelulus_(p).v || 0) + 1, garam: garam, kod: hash_(kod, garam), tamat: Date.now() + 7 * 86400000, ttd: '' });
   log_('ADMIN', 'Jana kod sekali guna pelulus', PELULUS[p]);
@@ -569,20 +568,35 @@ function onOpen() {
   SpreadsheetApp.getUi().createMenu('Sijil Pengakap').addItem('Pasang', 'pasang').addSeparator()
     .addItem('Tetapkan kod admin', 'tetapKodAdmin').addItem('Tetapkan God Master', 'tetapGodMaster').addItem('Tetapkan master list', 'tetapMaster').addToUi();
 }
-/** Jalankan sekali. Selamat diulang: data sedia ada tidak disentuh. */
+/**
+ * Jalankan sekali. Selamat diulang: data dan kod sedia ada tidak disentuh.
+ * Skrip dalam Sheet: guna Sheet itu. Skrip berasingan: guna SEDIA = { ADMIN_ID, MASTER_ID } (fail peribadi, bukan dalam repo) atau cipta Sheet baharu.
+ * Kod admin & God Master dijana sendiri dan dihantar ke emel pemilik sahaja.
+ */
 function pasang() {
-  setProp_('ADMIN_ID', SpreadsheetApp.getActiveSpreadsheet().getId());
+  const sedia = typeof SEDIA === 'undefined' ? {} : SEDIA, aktif = SpreadsheetApp.getActiveSpreadsheet();
+  if (!prop_('ADMIN_ID')) setProp_('ADMIN_ID', aktif ? aktif.getId() : sedia.ADMIN_ID || SpreadsheetApp.create('Sijil Pengakap').getId());
+  if (!prop_('MASTER_ID') && sedia.MASTER_ID) setProp_('MASTER_ID', sedia.MASTER_ID);
   Object.keys(LAJUR).forEach(tab_);
-  setProp_('EMEL_ADMIN', Session.getEffectiveUser().getEmail());
+  const saya = Session.getEffectiveUser().getEmail();
+  setProp_('EMEL_ADMIN', saya);
   folder_();
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'semakEmel').forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('semakEmel').timeBased().everyMinutes(15).create();
-  if (!prop_('KOD_ADMIN')) tetapKodAdmin();
-  if (!prop_('GOD_MASTER')) tetapGodMaster();
-  if (!prop_('MASTER_ID')) tetapMaster();
-  const kurang = ['KOD_ADMIN', 'GOD_MASTER', 'MASTER_ID'].filter(k => !prop_(k));
-  SpreadsheetApp.getUi().alert(kurang.length ? 'Belum lengkap: ' + kurang.join(', ') + '. Isi melalui menu Sijil Pengakap.' : 'Siap dipasang. ' + murid_(true).length + ' murid dibaca daripada master list.');
+  const baru = [['KOD_ADMIN', 'Kod admin (halaman /urus)'], ['GOD_MASTER', 'God Master (batal sijil siap, jana kod pelulus)']].filter(k => !prop_(k[0]));
+  if (baru.length) {
+    const nilai = baru.map(() => rawak_(12));
+    MailApp.sendEmail({ to: saya, name: 'Sekolah Tinta', subject: 'Kod Sijil Pengakap (simpan dan jangan kongsi)',
+      body: baru.map((k, i) => k[1] + ':\n' + nilai[i]).join('\n\n') + '\n\nUntuk menukarnya: Apps Script › Project Settings › Script Properties (KOD_ADMIN, GOD_MASTER).\n\n' + WEB + 'urus' });
+    baru.forEach((k, i) => setProp_(k[0], nilai[i]));   // selepas emel berjaya, supaya kod tidak hilang
+  }
+  let teks;
+  try { teks = 'Siap dipasang. ' + murid_(true).length + ' murid dibaca daripada master list.'; } catch (e) { teks = 'Hampir siap. ' + e.message; }
+  teks += (baru.length ? ' Kod dihantar ke ' + saya + '.' : '') + ' Seterusnya: Deploy › New deployment › Web app.';
+  console.log(teks);
+  try { SpreadsheetApp.getUi().alert(teks); } catch (e) { /* skrip berasingan: tiada tetingkap */ }
 }
+function rawak_(n) { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return sha256_(token32_() + token32_()).slice(0, n).map(x => a[x % 32]).join(''); }
 function tanya_(tajuk, soalan) {
   const ui = SpreadsheetApp.getUi(), r = ui.prompt(tajuk, soalan, ui.ButtonSet.OK_CANCEL);
   return r.getSelectedButton() === ui.Button.OK ? r.getResponseText().trim() : null;

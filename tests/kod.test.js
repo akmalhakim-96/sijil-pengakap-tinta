@@ -137,3 +137,12 @@ test('carian awam: senama tidak bercampur; kelas terkini; 3 huruf', () => {
   const a = o.w.get({ action: 'cari', q: 'Ali' }).murid[0]; A.equal(a.kelas, '3 CONTOH'); A.equal(a.sijil.length, 2);
   A.match(o.w.get({ action: 'cari', q: 'a' }).ralat, /3 huruf/);
 });
+test('pasang(): skrip berasingan dengan SEDIA; kod dihantar sekali ke emel pemilik; selamat diulang', () => {
+  const g = GasTiruan.cipta({ tanpaSheet: true, helai: { lembaran: {}, induk: { 'SEMUA MURID': JSON.parse(JSON.stringify(MURID)) } } }), S = g.keadaan;
+  const w = GasTiruan.muat(KOD + "\nconst SEDIA = { ADMIN_ID: 'lembaran', MASTER_ID: 'induk' };", g, ['pasang']);
+  w.panggil('pasang'); const k = S.props.KOD_ADMIN;
+  A.deepEqual(Object.keys(S.helai.lembaran), ['LENCANA', 'TEMPLATE', 'SIJIL', 'LOG']); A.equal(S.helai.lembaran.LENCANA.length, 17); A.match(S.log, /5 murid/);
+  A.equal(S.emel.length, 1); A.equal(S.emel[0].to, 'pemilik@contoh.test'); A.ok(S.emel[0].body.includes(k) && S.emel[0].body.includes(S.props.GOD_MASTER)); A.match(k, /^[A-Z2-9]{12}$/); A.notEqual(k, S.props.GOD_MASTER); A.ok(!S.log.includes(k));
+  w.panggil('pasang'); A.equal(S.props.KOD_ADMIN, k); A.equal(S.emel.length, 1); A.deepEqual(S.trigger, ['semakEmel']); A.equal(S.helai.lembaran.LENCANA.length, 17);
+  A.ok(w.post({ action: 'urusData', kod: k }).ok);
+});
