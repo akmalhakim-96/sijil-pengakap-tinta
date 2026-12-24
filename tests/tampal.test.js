@@ -1,0 +1,10 @@
+'use strict';
+const { test } = require('node:test'), A = require('node:assert/strict');
+require('../assets/js/tampal.js');
+const J = (t, x) => A.deepEqual(bacaTampal(t).map(r => [r.nama, r.no]), x);
+test('dua lajur biasa, baris kosong diabaikan, sifar di depan kekal', () => J('ALI BIN ABU\t00123\r\n\r\nSITI\tPKK/02\n', [['ALI BIN ABU', '00123'], ['SITI', 'PKK/02']]));
+test('lajur Bil. dibuang', () => J('1\tALI\t101\n2.\tSITI\t102', [['ALI', '101'], ['SITI', '102']]));
+test('baris tajuk dengan Bil. dan Kelas', () => J('Bil\tNama Murid\tKelas\tNo. Sijil\n1\tALI\t2 CONTOH\tA1\n2\tSITI\t3 CONTOH\tA2', [['ALI', 'A1'], ['SITI', 'A2']]));
+test('lajur terbalik', () => J('PKK/01\tALI\nPKK/02\tSITI', [['ALI', 'PKK/01'], ['SITI', 'PKK/02']]));
+test('kelas di tengah tidak dianggap no. sijil', () => J('ALI\t2 CONTOH\tA1', [['ALI', 'A1']]));
+test('koma, dan nama sahaja', () => { J('ALI BIN ABU, 12', [['ALI BIN ABU', '12']]); J('ALI\nSITI', [['ALI', ''], ['SITI', '']]); J('', []); });

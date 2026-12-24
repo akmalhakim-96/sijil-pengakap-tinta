@@ -27,19 +27,19 @@ atas servis Google tiruan (`gas-tiruan.js`), jadi mod contoh dan ujian Node meng
 
 ### Task 1: Pelayan `apps-script/Kod.gs` + `assets/js/gas-tiruan.js`
 Test: `tests/kod.test.js`
-- [ ] `gas-tiruan.js` menghasilkan `GasTiruan.cipta(keadaan) → {servis, keadaan}`: SpreadsheetApp, DriveApp, PropertiesService, CacheService, LockService, Utilities, MailApp, ContentService, ScriptApp, Session.
-- [ ] GET `cari(q) | sijil(s) | pdf(s)`; POST `urusData | padan | jana | betulkan | batal | templateSimpan | templateImej | pelulusKod | pelulusEmel | lulusMasuk | lulusAktif | lulusData | lulusTtd | lulusPutus | sijilFail`.
-- [ ] Ujian: kod admin; padan tepat/pilih/tiada; pendua no. dan lencana; aliran dua kelulusan; Principal tidak boleh mendahului; tolak & betulkan; batal SIAP perlu God Master; awam tidak nampak sijil belum siap; cap tandatangan kekal; emel tanpa nama murid; versi template.
+- [x] `gas-tiruan.js` menghasilkan `GasTiruan.cipta(keadaan) → {servis, keadaan}`: SpreadsheetApp, DriveApp, PropertiesService, CacheService, LockService, Utilities, MailApp, ContentService, ScriptApp, Session.
+- [x] GET `cari(q) | sijil(s) | pdf(s)`; POST `urusData | padan | jana | betulkan | batal | templateSimpan | templateImej | pelulusKod | pelulusEmel | lulusMasuk | lulusAktif | lulusData | lulusTtd | lulusPutus | sijilFail`.
+- [x] Ujian: kod admin; padan tepat/pilih/tiada; pendua no. dan lencana; aliran dua kelulusan; Principal tidak boleh mendahului; tolak & betulkan; batal SIAP perlu God Master; awam tidak nampak sijil belum siap; cap tandatangan kekal; emel tanpa nama murid; versi template.
 
 ### Task 2: Pelukis `assets/js/sijil.js`
-- [ ] `Sijil.lukis(canvas, imej, susun, sijil, pelulus, {skala}) → [medan yang tidak muat]`, `Sijil.pdf([…]) → Blob`, `Sijil.susunAsal()`.
+- [x] `Sijil.lukis(canvas, imej, susun, sijil, pelulus, {skala}) → [medan yang tidak muat]`, `Sijil.pdf([…]) → Blob`, `Sijil.susunAsal()`.
 
 ### Task 3: `/urus` (`urus.html`, `urus.js`, `susun.js`, `tampal.js`)
 Test: `tests/tampal.test.js`
-- [ ] Template: muat naik PDF/gambar, seret & ubah saiz kotak, simpan versi. Jana: tampal, padan, pratonton, hantar. Senarai. Pelulus.
+- [x] Template: muat naik PDF/gambar, seret & ubah saiz kotak, simpan versi. Jana: tampal, padan, pratonton, hantar. Senarai. Pelulus.
 
 ### Task 4: `/lulus`, `/`, `/sijil`, dwibahasa
-- [ ] Halaman kelulusan, carian, pengesahan QR, `lang.js`, `lang-ar.js`.
+- [x] Halaman kelulusan, carian, pengesahan QR, `lang.js`, `lang-ar.js`.
 
 ### Task 5: Ujian hujung ke hujung, panduan pasang, CLAUDE.md
-- [ ] `tests/e2e.js` (Playwright, mod contoh): 40 sijil, lulus, tolak, hantar semula, batal, QR; 390 px & 1280 px.
+- [x] `tests/e2e.js` (Playwright, mod contoh): 40 sijil, lulus, tolak, hantar semula, batal, QR; 390 px & 1280 px.
