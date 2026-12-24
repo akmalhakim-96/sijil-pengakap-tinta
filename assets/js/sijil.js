@@ -5,8 +5,8 @@
   var BULAN = { bm: ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'],
     en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
   var MEDAN = { nama: 'Nama murid', no: 'No. sijil', tarikh: 'Tarikh', ttdC: 'Tandatangan Coordinator', ttdP: 'Tandatangan Principal', qr: 'Kod QR',
-    kelas: 'Kelas', namaC: 'Nama Coordinator', namaP: 'Nama Principal' };
-  var PILIHAN = ['kelas', 'namaC', 'namaP'];
+    butir: 'Nama kepandaian', kelas: 'Kelas', namaC: 'Nama Coordinator', namaP: 'Nama Principal' };
+  var PILIHAN = ['butir', 'kelas', 'namaC', 'namaP'];
   var TTD_CONTOH = 'M40 90L62 40L84 28L92 52L74 98L58 104L70 78L118 56L140 60L134 86L150 90L172 58L186 62L180 88L204 84L226 50L246 40L238 78L262 84L300 52L356 44';
 
   function tarikh(iso, bhs) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || ''); return m ? +m[3] + ' ' + BULAN[bhs === 'en' ? 'en' : 'bm'][m[2] - 1] + ' ' + m[1] : ''; }
@@ -59,7 +59,7 @@
     c.textBaseline = 'middle';
     oleh = oleh || {};
     var C = oleh.COORDINATOR || {}, P = oleh.PRINCIPAL || {}, orang = function (n) { return susun.besar ? String(n || '').toUpperCase() : kapital(n); };
-    var teks = { nama: orang(s.nama), no: s.no, tarikh: tarikh(s.tarikh, susun.bahasa), kelas: s.kelas, namaC: orang(C.nama), namaP: orang(P.nama) };
+    var teks = { nama: orang(s.nama), no: s.no, tarikh: tarikh(s.tarikh, susun.bahasa), kelas: s.kelas, butir: orang(s.butir), namaC: orang(C.nama), namaP: orang(P.nama) };
     Object.keys(MEDAN).forEach(function (n) {
       var m = susun[n]; if (!m) return;
       var k = { x: m.x * W, y: m.y * H, w: m.w * W, h: m.h * H };

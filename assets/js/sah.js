@@ -8,7 +8,7 @@
   function papar(r) {
     var s = r.sijil, b = function (a, v, asal) { return v ? '<div><dt>' + a + '</dt><dd' + (asal ? ' data-asal' : '') + '>' + esc(v) + '</dd></div>' : ''; };
     $('#sah').innerHTML = '<div class="cap cap-sah" role="status"><span aria-hidden="true">✓</span><div><h1>Sijil sah</h1><p>Disahkan oleh Sekolah Tinta</p></div></div>' +
-      '<dl class="butir">' + b('Nama', s.nama, 1) + b('Lencana', s.lencana, 1) + b('Unit', { PKK: 'Pengakap Kanak-Kanak', PM: 'Pengakap Muda' }[s.unit] || s.unit, 1) + b('Kelas', s.kelas, 1) + b('No. sijil', s.no, 1) + b('Tarikh', J.tarikh(s.tarikh, 'bm')) + b('Diluluskan oleh', r.oleh.filter(Boolean).join(' & '), 1) + '</dl>' +
+      '<dl class="butir">' + b('Nama', s.nama, 1) + b('Lencana', s.lencana + (s.butir ? ' · ' + s.butir : ''), 1) + b('Unit', { PKK: 'Pengakap Kanak-Kanak', PM: 'Pengakap Muda' }[s.unit] || s.unit, 1) + b('Kelas', s.kelas, 1) + b('No. sijil', s.no, 1) + b('Tarikh', J.tarikh(s.tarikh, 'bm')) + b('Diluluskan oleh', r.oleh.filter(Boolean).join(' & '), 1) + '</dl>' +
       '<div id="sijil-imej"></div><p id="mesej" class="nota" role="status"></p><div class="tindakan">' + (s.sedia ? '<button type="button" class="btn btn-hijau" id="turun" disabled>Menyediakan PDF…</button>' : '<p class="nota">PDF sedang disediakan</p>') + LAIN + '</div>';
     if (!s.sedia) return;
     A.API.get({ action: 'pdf', s: t }).then(function (x) {

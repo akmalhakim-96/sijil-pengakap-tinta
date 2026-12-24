@@ -73,7 +73,7 @@
       (n ? '' : '<p class="kosong">' + (peranan === 'PRINCIPAL' ? 'Sijil baharu keluar di sini selepas Coordinator meluluskannya.' : 'Sijil baharu keluar di sini selepas Sir Akmal menghantarnya.') + '</p>') +
       kumpulan().map(function (g) {
         return '<section class="kumpulan"><h2 data-asal>' + esc(g[0]) + '</h2><ul class="baris">' + g[1].map(function (s) {
-          return '<li><label><input type="checkbox" data-t="' + s.t + '"' + (pilih[s.t] ? ' checked' : '') + '><span data-asal><strong>' + esc(s.nama) + '</strong><small>' + esc(s.kelas) + ' · ' + esc(s.no) + '</small></span></label><button type="button" class="btn btn-garis btn-kecil" data-lihat="' + s.t + '">Lihat</button></li>';
+          return '<li><label><input type="checkbox" data-t="' + s.t + '"' + (pilih[s.t] ? ' checked' : '') + '><span data-asal><strong>' + esc(s.nama) + '</strong><small>' + esc([s.butir, s.kelas, s.no, J.tarikh(s.tarikh, 'bm')].filter(Boolean).join(' · ')) + '</small></span></label><button type="button" class="btn btn-garis btn-kecil" data-lihat="' + s.t + '">Lihat</button></li>';
         }).join('') + '</ul></section>';
       }).join('') + '<p><button type="button" class="btn btn-teks" data-ttd-ubah>Tukar nama atau tandatangan</button></p><div id="bar"></div></div>';
   }

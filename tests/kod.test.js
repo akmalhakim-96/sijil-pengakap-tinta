@@ -146,3 +146,11 @@ test('pasang(): skrip berasingan dengan SEDIA; kod dihantar sekali ke emel pemil
   w.panggil('pasang'); A.equal(S.props.KOD_ADMIN, k); A.equal(S.emel.length, 1); A.deepEqual(S.trigger, ['semakEmel']); A.equal(S.helai.lembaran.LENCANA.length, 17);
   A.ok(w.post({ action: 'urusData', kod: k }).ok);
 });
+test('kepandaian perlu nama; kepandaian lain bukan pendua; tarikh setiap murid', () => {
+  const o = sistem(); o.template('L03'); const j = x => o.jana([Object.assign({}, ALI, x)], 'L03');
+  A.equal(j({ no: 'BHLK115/26-001' }).salah[0].jenis, 'butir'); A.ok(j({ no: 'BHLK115/26-001', butir: 'koleksi hobi', tarikh: '2026-02-19' }).ok);
+  A.equal(j({ no: 'BHLK115/26-002', butir: 'KOLEKSI HOBI' }).salah[0].jenis, 'ulang'); A.ok(j({ no: 'BHLK115/26-002', butir: 'MEMASAK' }).ok);
+  A.deepEqual(o.senarai().map(s => [s.butir, s.tarikh]), [['KOLEKSI HOBI', '2026-02-19'], ['MEMASAK', '2026-12-24']]);
+  A.match(j({ no: '3', butir: 'X', tarikh: '19 Feb' }).ralat, /tarikh/);
+  o.template(); A.ok(o.jana([Object.assign({}, ALI, { butir: 'DIABAIKAN' })]).ok); A.equal(o.senarai()[2].butir, '');
+});
