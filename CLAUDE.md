@@ -13,6 +13,10 @@ Semua dalam Sheet, Drive peribadi atau Script Properties. Data contoh mesti reka
 - Sir masukkan nama + no. sijil → jana → Coordinator Kokurikulum lulus → Principal lulus → terus masuk rekod murid.
 - Tidak mengikut sistem Firebase lama.
 - Nama murid tidak dikecilkan pada sijil; pecah baris (sama seperti sijil sukan).
+- Tampalan mesti menerima susunan Sheet Sir "NO SIJIL PENGAKAP" terus: NO | NAMA | TARIKH LULUS | NO SIJIL | LENCANA | KELUAR SIJIL. Tarikh ikut setiap murid.
+- Lencana Kepandaian perlu nama kepandaian (cth. KOLEKSI HOBI): medan `butir`, lajur KEPANDAIAN.
+- Tiada No. IC. Sheet data & folder Drive sudah dicipta (peribadi); DNS diurus di Hostinger (CNAME `pengakap`).
+- Apps Script tidak boleh dicipta oleh Claude: beri Sir satu fail untuk ditampal, kemudian isi `API_URL` selepas Sir hantar URL /exec.
 
 ## Struktur
 - `index.html` ibu bapa · `urus.html` Sir · `lulus.html` pelulus · `sijil.html` QR.
